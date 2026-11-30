@@ -83,6 +83,7 @@ public class ProxyConnection implements Closeable, Runnable {
         }
     }
 
+    @SuppressWarnings("java:S1905")
     private void relayTraffic(SocketChannel sourceChannel, SocketChannel destinationChannel) throws IOException {
         // Bind to the Java 8 signatures even when compiled on a newer JDK.
         ((Buffer) byteBuffer).clear();
