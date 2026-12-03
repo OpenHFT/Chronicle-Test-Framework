@@ -50,23 +50,29 @@ public final class Permutation {
     /**
      * Returns the factorial (n!) for the given {@code n} value.
      *
-     * @param n parameter
+     * @param n value between 0 and 20 inclusive
      * @return the factorial (n!) for the given {@code n} value
+     * @throws IllegalArgumentException if {@code n < 0} or {@code n > 20}
      */
     public static long factorial(final int n) {
         return PermutationUtil.factorial(n);
     }
 
     /**
-     * Generates a stream of all possible permutations for the given {@code items}.
+     * Returns the {@code no}-th permutation of the given {@code items} as a List.
      * <p>
-     * This method is an overload of {@link #of(Collection)} that accepts an array instead of
-     * a collection.
+     * Permutations are numbered from zero, in the same order as they are produced by
+     * {@link #of(Collection)}, so {@code no} must satisfy
+     * {@code 0 <= no < factorial(items.size())}.
      *
-     * @param items Array of items to create permutations for
+     * @param no    ordinal of the permutation, from zero (inclusive) to
+     *              {@code factorial(items.size())} (exclusive)
+     * @param items List of at most 20 items to permute
      * @param <T>   Type of the elements
-     * @return Stream containing all permutations of the given {@code items}
-     * @throws NullPointerException if {@code items} is null
+     * @return the {@code no}-th permutation of the given {@code items}
+     * @throws NullPointerException     if {@code items} is {@code null}
+     * @throws IllegalArgumentException if {@code no} is negative, if {@code no >= factorial(items.size())},
+     *                                  or if {@code items} contains more than 20 elements
      */
     public static <T> List<T> permutation(final long no, @NotNull final List<T> items) {
         // Check if the permutation number is negative and throw an exception if it is
@@ -83,12 +89,13 @@ public final class Permutation {
      * Creates and returns a Stream of all permutations of the provided {@code items} array.
      * <p>
      * Note that the number of permutations increases very rapidly as the length of
-     * the provided {@code items} array increases.
+     * the provided {@code items} array increases. The input may contain at most 20 items.
      *
      * @param items to create permutations for
      * @param <T>   type of the elements
      * @return a Stream of all permutations of the provided {@code items} array
-     * @throws NullPointerException if the provided {@code items} array is {@code null}.
+     * @throws NullPointerException     if the provided {@code items} array is {@code null}.
+     * @throws IllegalArgumentException if more than 20 items are supplied
      */
     @SafeVarargs
     @SuppressWarnings("varargs")
@@ -105,12 +112,13 @@ public final class Permutation {
      * <p>
      * Note that the number of permutations increases very rapidly as the length of
      * the provided {@code items} list increases, so use with caution with large lists.
+     * The input may contain at most 20 items.
      *
      * @param items List of items to create permutations for
      * @param <T>   Type of the elements
      * @return a Stream containing all permutations of the provided {@code items} list
      * @throws NullPointerException     if the provided {@code items} list is {@code null}
-     * @throws IllegalArgumentException if the provided permutation number is negative
+     * @throws IllegalArgumentException if more than 20 items are supplied
      */
     public static <T> Stream<List<T>> of(@NotNull final Collection<T> items) {
         requireNonNull(items, "items must not be null");
@@ -125,6 +133,7 @@ public final class Permutation {
      * <p>
      * Note that the number of permutations increases very rapidly as the length of
      * the provided {@code items} stream increases, so use with caution with large streams.
+     * The input may contain at most 20 items.
      * <p>
      * It is unspecified if the method lazily consumes the provided stream before providing
      * the result or not.
@@ -132,7 +141,8 @@ public final class Permutation {
      * @param items Stream of items to create permutations for; must not be {@code null}
      * @param <T>   Type of the elements
      * @return a Stream containing all permutations of the provided {@code items} stream
-     * @throws NullPointerException if the provided {@code items} stream is {@code null}
+     * @throws NullPointerException     if the provided {@code items} stream is {@code null}
+     * @throws IllegalArgumentException if more than 20 items are supplied
      */
     public static <T> Stream<List<T>> of(@NotNull final Stream<T> items) {
         return PermutationUtil.of(items);
