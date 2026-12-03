@@ -29,7 +29,8 @@ import java.util.stream.Stream;
 import static java.util.function.Function.identity;
 
 /**
- * General Combination support. The class eagerly calculates all combinations.
+ * Builds a combination stream over an array. Collection and stream inputs are copied
+ * into an array before the result stream is returned.
  *
  * @author Per Minborg
  */
