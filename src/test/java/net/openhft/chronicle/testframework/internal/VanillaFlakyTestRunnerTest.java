@@ -16,15 +16,51 @@ import static org.junit.jupiter.api.Assertions.*;
 class VanillaFlakyTestRunnerTest {
 
     @Test
-    void runZero() {
-        final MyAction action = new MyAction(0);
-        assertDoesNotThrow(() ->
-                FlakyTestRunner.builder(action)
+    void zeroMaxIterationsIsRejected() {
+        final FlakyTestRunner.Builder<IllegalStateException> builder = FlakyTestRunner.builder(new MyAction(0));
+        final IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                () -> builder.withMaxIterations(0));
+        assertTrue(e.getMessage().contains("0"), e.getMessage());
+    }
+
+    @Test
+    void negativeMaxIterationsIsRejected() {
+        final FlakyTestRunner.Builder<IllegalStateException> builder = FlakyTestRunner.builder(new MyAction(0));
+        assertThrows(IllegalArgumentException.class, () -> builder.withMaxIterations(-1));
+    }
+
+    @Test
+    void alwaysFailingActionCannotPassWithZeroIterations() {
+        final int[] calls = {0};
+        final RunnableThrows<IllegalStateException> alwaysFails = () -> {
+            calls[0]++;
+            throw new IllegalStateException("always fails");
+        };
+        assertThrows(IllegalArgumentException.class,
+                () -> FlakyTestRunner.builder(alwaysFails)
                         .withMaxIterations(0)
                         .build()
-                        .run()
-        );
-        assertEquals(0, action.countDown);
+                        .run());
+        assertEquals(0, calls[0]);
+    }
+
+    @Test
+    void defaultRunsActionOnce() {
+        final int[] calls = {0};
+        final RunnableThrows<IllegalStateException> alwaysFails = () -> {
+            calls[0]++;
+            throw new IllegalStateException("always fails");
+        };
+        final RunnableThrows<IllegalStateException> runner = FlakyTestRunner.builder(alwaysFails)
+                .withInterIterationGc(false)
+                .withIterationDelay(0)
+                .withErrorLogger(s -> {
+                })
+                .withInfoLogger(s -> {
+                })
+                .build();
+        assertThrows(IllegalStateException.class, runner::run);
+        assertEquals(1, calls[0]);
     }
 
     @Test

@@ -141,10 +141,11 @@ public final class FlakyTestRunner {
          * <p>
          * This setting allows configuring how many times the runner will attempt the test before failing.
          * <p>
-         * Default value: 2
+         * Default value: 1
          *
-         * @param maxIterations non-negative value to use
+         * @param maxIterations positive number of attempts to make
          * @return this Builder, allowing method chaining
+         * @throws IllegalArgumentException if {@code maxIterations <= 0}
          */
         Builder<X> withMaxIterations(int maxIterations);
 
