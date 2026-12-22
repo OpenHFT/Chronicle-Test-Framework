@@ -42,4 +42,14 @@ class WaitersTest {
         final long elapsedTime = System.currentTimeMillis() - startTime;
         assertTrue(elapsedTime >= 60, "Elapsed time was " + elapsedTime);
     }
+
+    @Test
+    void veryLongTimeoutKeepsPollingUntilTheConditionIsMet() {
+        AtomicInteger attempts = new AtomicInteger();
+        Waiters.builder(() -> attempts.incrementAndGet() == 2)
+                .maxTimeToWaitMs(Long.MAX_VALUE)
+                .checkIntervalMs(0)
+                .run();
+        assertEquals(2, attempts.get());
+    }
 }

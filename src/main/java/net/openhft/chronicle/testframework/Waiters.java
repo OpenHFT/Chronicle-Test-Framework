@@ -107,12 +107,15 @@ public class Waiters {
          * Polls the supplier until the predicate is satisfied or the timeout elapses.
          * <p>
          * Called by the test thread or from an executor via the {@link Runnable}
-         * interface. Throws {@link ConditionNotMetException} when the wait
-         * exceeds {@code maxTimeToWaitMs}.
+         * interface. An unsatisfied condition raises {@link ConditionNotMetException}
+         * when the clock passes the deadline. A positive duration that exceeds the
+         * remaining clock range uses {@link Long#MAX_VALUE} as its deadline.
          */
         @Override
         public void run() {
-            long endTime = System.currentTimeMillis() + maxTimeToWaitMs;
+            long now = System.currentTimeMillis();
+            long endTime = maxTimeToWaitMs > 0 && now > Long.MAX_VALUE - maxTimeToWaitMs
+                    ? Long.MAX_VALUE : now + maxTimeToWaitMs;
             while (true) {
                 final T value = valueSupplier.get();
                 if (conditionTester.test(value)) {
@@ -152,6 +155,7 @@ public class Waiters {
 
         /**
          * Specify the maximum amount of time to wait for the condition to be met.
+         * A deadline beyond the representable range uses {@link Long#MAX_VALUE}.
          *
          * @param maxTimeToWaitMs the maximum time in milliseconds to wait for the condition.
          * @return this WaiterBuilder instance to allow method chaining.
