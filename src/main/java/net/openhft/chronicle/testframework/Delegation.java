@@ -11,8 +11,9 @@ import java.util.function.Function;
 import static java.util.Objects.requireNonNull;
 
 /**
- * Helper for creating dynamic proxies that forward every invocation to a
- * supplied delegate. The fluent API lets callers choose the interface the
+ * Helper for creating dynamic proxies backed by a supplied delegate.
+ * A proxy is equal to itself. Other equality comparisons and the hash code
+ * are delegated. The fluent API lets callers choose the interface the
  * proxy exposes and customise the result of {@code toString()}. The proxy is
  * constructed with {@link java.lang.reflect.Proxy}.
  * <p>
