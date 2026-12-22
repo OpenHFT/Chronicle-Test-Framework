@@ -31,7 +31,15 @@ import static java.util.Objects.requireNonNull;
 /**
  * Utility class that provides functionality to generate every combination of a
  * set of elements. A combination is any subset of the supplied items, including
- * the empty set. The class eagerly calculates the combinations.
+ * the empty set.
+ * <p>
+ * The collection and stream overloads copy the input before returning.
+ * The array overload retains the supplied array. Leave it unchanged until traversal completes.
+ * The result stream does not precompute the complete set of combinations.
+ * <p>
+ * Duplicate input elements are not removed first. Because each combination is
+ * a {@link Set}, duplicates collapse within a combination, so
+ * {@code of(1, 1)} yields {@code {}}, {@code {1}}, {@code {1}} and {@code {1}}.
  * <p>
  * This class cannot be instantiated.
  *
