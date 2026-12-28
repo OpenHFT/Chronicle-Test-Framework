@@ -86,7 +86,7 @@ public final class PermutationUtil {
         }
         final long subFactorial = factorial(in.size() - 1);
         out.add(in.remove((int) (no / subFactorial)));
-        return permutationHelper((int) (no % subFactorial), in, out);
+        return permutationHelper(no % subFactorial, in, out);
     }
 
     /**
