@@ -44,12 +44,12 @@ public final class VanillaFlakyTestRunnerBuilder<X extends Throwable> implements
     }
 
     /**
-     * Sets how many attempts will be made before the test fails.
+     * Sets how many attempts will be made before the test fails; must be positive.
      */
     @Override
     public FlakyTestRunner.Builder<X> withMaxIterations(int maxIterations) {
-        if (maxIterations < 0)
-            throw new IllegalArgumentException("maxIterations is negative: " + maxIterations);
+        if (maxIterations <= 0)
+            throw new IllegalArgumentException("maxIterations must be positive: " + maxIterations);
         this.maxIterations = maxIterations;
         return this;
     }
