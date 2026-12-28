@@ -75,6 +75,8 @@ public final class DelegationBuilder<T, D> implements Delegation.Builder<T, D> {
         return (T) Proxy.newProxyInstance(
                 type.getClassLoader(),
                 new Class<?>[]{type}, (proxy1, method, args) -> {
+                    if (method.getDeclaringClass() == Object.class && "equals".equals(method.getName()) && proxy1 == args[0])
+                        return true;
                     if ("toString".equals(method.getName()) && args == null) {
                         return toStringFunction.apply(delegate);
                     }
